@@ -1,15 +1,15 @@
 //
-//  TokenCoreXExampleTests.swift
-//  TokenCoreXExampleTests
+//  iOSExampleTests.swift
+//  iOSExampleTests
 //
-//  Created by xyz on 2019/5/22.
+//  Created by xyz on 2019/10/23.
 //  Copyright © 2019 consenlabs. All rights reserved.
 //
 
 import XCTest
-@testable import TokenCoreXExample
+@testable import iOSExample
 
-class TokenCoreXExampleTests: XCTestCase {
+class iOSExampleTests: XCTestCase {
 
     override func setUp() {
         // Put setup code here. This method is called before the invocation of each test method in the class.
