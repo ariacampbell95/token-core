@@ -40,7 +40,7 @@ class CMP extends React.Component<Props, State> {
       id: '',
       address: '',
       chainType: '' as __chainType,
-      network: 'TESTNET',
+      network: '' as __networkType,
       isLoading: false,
     }
   }
@@ -90,7 +90,7 @@ class CMP extends React.Component<Props, State> {
 
   handleSubmit = async () => {
     const { mnemonic, password, chainType, network } = this.state
-    const chainPath = getChainPath(chainType)
+    const chainPath = getChainPath(chainType, network)
     try {
       const params = {
         chainType,
@@ -98,7 +98,7 @@ class CMP extends React.Component<Props, State> {
         name: 'MNEMONIC-test',
         source: 'MNEMONIC' as __walletSource,
         path: chainPath,
-        mnemonic,
+        mnemonic: mnemonic.trim(),
         password,
         overwrite: true,
         passwordHint: ''
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     margin: 10,
   },
   input: {
-    height: 30,
+    height: 50,
   },
   text: {
     color: '#333',
