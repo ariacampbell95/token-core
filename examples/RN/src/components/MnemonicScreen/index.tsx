@@ -145,6 +145,13 @@ class CMP extends React.Component<Props, State> {
           />
           {!!deleteSuccess && <Text testID="deleteSuccess">{`deleteSuccess`}</Text>}
         </View>
+        <View>
+          <Button
+            testID="clearOutput"
+            title="clearOutput"
+            onPress={this.clearOutput}
+          />
+        </View>
       </View>
     )
   }
@@ -245,6 +252,17 @@ class CMP extends React.Component<Props, State> {
       this.setState({ isLoading: false })
       Alert.alert('', err.message)
     }
+  }
+
+  clearOutput = async () => {
+    this.setState({ 
+      address: '',
+      exportMnemonic: '',
+      verifySuccess: '',
+      isExists: '',
+      accounts: '',
+      deleteSuccess: ''
+    })
   }
 }
 

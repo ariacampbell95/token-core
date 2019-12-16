@@ -1,13 +1,14 @@
 /**
  * privateKey flow test
  *
- * import -> export
+ * import -> export -> repeat import -> verify keystore -> delete
  */
 
 import importPrivateKey from './base/importPrivateKey'
 
 import {
   PASSWORD,
+  REPEAT_PASSWORD,
   CHAINTYPES,
   BITCOINCASH_MAINNET_MNEMONIC_12_PRIVATEKEY,
   LITECOIN_MAINNET_MNEMONIC_12_PRIVATEKEY,
@@ -30,7 +31,7 @@ export const ADDRESSES = {
   TRON_MAINNET_MNEMONIC_12_ADDRESS
 }
 
-export default function () {
+export default function (repeatImport, runRobust) {
   describe('⏳ privateKey flow', () => {
     for (const chainIndex in CHAINTYPES) {
       let chainType = CHAINTYPES[chainIndex]
@@ -45,7 +46,7 @@ export default function () {
           network,
           segWit: 'NONE',
         })
-        await importPrivateKey({ ...params, address })
+        await importPrivateKey({ ...params, address, repeatImport, runRobust, REPEAT_PASSWORD })
       })
     }
   })
