@@ -8,62 +8,63 @@ export default async function (params) {
 
     // invalid mnemonic (empty)
     let invalidMnemonic = ''
-    let errorMessage = 'called `Result::unwrap()` on an `Err` value: InvalidWord'
+    let errorMessage = 'invalid word in phrase'
     await inputInvalidMnemonic(invalidMnemonic, errorMessage)
 
     // invalid mnemonic (word misspelling)
     invalidMnemonic = 'inject kidney empty canal shadow pact comfort wife crush horse wife sketchs'
-    errorMessage = 'called `Result::unwrap()` on an `Err` value: InvalidWord'
+    errorMessage = 'invalid word in phrase'
     await inputInvalidMnemonic(invalidMnemonic, errorMessage)
     
     // invalid mnemonic (11 words)
     invalidMnemonic = 'inject kidney empty canal shadow pact comfort wife crush horse wife'
-    errorMessage = 'called `Result::unwrap()` on an `Err` value: InvalidWordLength(11)'
+    errorMessage = 'invalid number of words in phrase: 11'
     await inputInvalidMnemonic(invalidMnemonic, errorMessage)
 
     // invalid mnemonic 
     invalidMnemonic = 'inject kidney empty canal shadow pact comfort wife crush horse wife sketch wife'
-    errorMessage = 'called `Result::unwrap()` on an `Err` value: InvalidWordLength(13)'
+    errorMessage = 'invalid number of words in phrase: 13'
     await inputInvalidMnemonic(invalidMnemonic, errorMessage)
 
     // invalid mnemonic 
     invalidMnemonic = 'inject kidney empty canal shadow pact comfort wife crush horse wife wife'
-    errorMessage = 'called `Result::unwrap()` on an `Err` value: InvalidChecksum'
+    errorMessage = 'invalid checksum'
     await inputInvalidMnemonic(invalidMnemonic, errorMessage)
 
     await inputRightParams(chainType, mnemonic, password, network, segWit)
     // invalid password
     let invalidPassword = ''
-    await importInvalidPassword(invalidPassword, address)
+    await inputInvalidPassword(invalidPassword, address)
+    await deleteWallet('')
 
     await inputRightParams(chainType, mnemonic, password, network, segWit)
     // invalid chain type (empty)
     let invalidChainType = ''
     errorMessage = 'unsupported_chain'
-    await importInvalidChainType(invalidChainType, errorMessage)
+    await inputInvalidChainType(invalidChainType, errorMessage)
 
     // invalid chain type (BITCOIN)
     invalidChainType = 'BITCOIN'
     errorMessage = 'unsupported_chain'
-    await importInvalidChainType(invalidChainType, errorMessage)
+    await inputInvalidChainType(invalidChainType, errorMessage)
 
     if (chainType != 'TRON') {
         await inputRightParams(chainType, mnemonic, password, network, segWit)
         // invalid network (empty)
         let invalidNetwork = ''
         errorMessage = 'unsupported_chain'
-        await importInvalidNetwork(invalidNetwork, errorMessage)
+        await inputInvalidNetwork(invalidNetwork, errorMessage)
 
         // invalid network (KOVAN)
         invalidNetwork = 'KOVAN'
         errorMessage = 'unsupported_chain'
-        await importInvalidNetwork(invalidNetwork, errorMessage)
+        await inputInvalidNetwork(invalidNetwork, errorMessage)
 
         await inputRightParams(chainType, mnemonic, password, network, segWit)
         // invalid Segwit (GENERAL)
         let invalidSegwit = 'GENERAL'
         errorMessage = 'unsupported_chain'
-        await importInvalidSegwit(invalidSegwit, errorMessage)
+        await inputInvalidSegwit(invalidSegwit, errorMessage)
     }
 
     await inputRightParams(chainType, mnemonic, password, network, segWit)
@@ -71,7 +72,7 @@ export default async function (params) {
     invalidPassword = '123123123!@#$%^'
     errorMessage = 'password_incorrect'
     await exportInvalidPassword(address, invalidPassword, errorMessage)
-
+    await deleteWallet(password)
     // go back
     await id('goBack').tap()
 }
@@ -103,7 +104,7 @@ export async function inputInvalidMnemonic (invalidMnemonic, errorMessage) {
     await text('OK').tap()
 }
 
-export async function importInvalidPassword (invalidPassword, address) {
+export async function inputInvalidPassword (invalidPassword, address) {
     await id('input-password').tap()
     await id('input-password').replaceText(invalidPassword)
     await label('return').tap()
@@ -113,7 +114,7 @@ export async function importInvalidPassword (invalidPassword, address) {
     await toHaveText('import-address', address)
 }
 
-export async function importInvalidChainType (invalidChainType, errorMessage) {
+export async function inputInvalidChainType (invalidChainType, errorMessage) {
     await id('input-chainType').tap()
     await id('input-chainType').replaceText(invalidChainType)
     await label('return').tap()
@@ -122,7 +123,7 @@ export async function importInvalidChainType (invalidChainType, errorMessage) {
     await text('OK').tap()
 }
 
-export async function importInvalidNetwork (invalidNetwork, errorMessage) {
+export async function inputInvalidNetwork (invalidNetwork, errorMessage) {
     await id('input-network').tap()
     await id('input-network').replaceText(invalidNetwork)
     await label('return').tap()
@@ -131,7 +132,7 @@ export async function importInvalidNetwork (invalidNetwork, errorMessage) {
     await text('OK').tap()
 }
 
-export async function importInvalidSegwit (invalidSegwit, errorMessage) {
+export async function inputInvalidSegwit (invalidSegwit, errorMessage) {
     await id('input-segWit').tap()
     await id('input-segWit').replaceText(invalidSegwit)
     await label('return').tap()
@@ -153,4 +154,14 @@ export async function exportInvalidPassword (address, invalidPassword, errorMess
     await id('export').tap()
     await expect(text(errorMessage)).toExist()
     await text('OK').tap()
+}
+
+export async function deleteWallet (password) {
+    await id('input-password').tap()
+    await id('input-password').replaceText(password)
+    await label('return').tap()
+
+    await id('keystoreCommonDelete').tap()
+    await waitFor(id('deleteSuccess')).toExist().withTimeout(2000)
+    await id('clearOutput').tap()
 }
